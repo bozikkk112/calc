@@ -49,11 +49,6 @@ espressione = espressione.slice(0, -1);
 espressione = '0';
 }
 break;
-case ',':
-if (!espressione.includes(',')) {
-espressione = espressione + ',';
-}
-break;
 default:
 if (espressione === '0' || espressione === 'Errore') {
 espressione = valore;
