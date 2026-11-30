@@ -10,6 +10,14 @@ function aggiornaDisplay() {
 display.textContent = espressione.replaceAll('*', '×').replaceAll('/',
 '÷').replaceAll('-', '−');
 }
+// Il numero che si sta scrivendo: le cifre e la virgola in fondo all'espressione
+function ultimoNumero() {
+let inizio = espressione.length;
+while (inizio > 0 && (CIFRE + ',').includes(espressione[inizio - 1])) {
+inizio--;
+}
+return espressione.slice(inizio);
+}
 // 4. Il calcolo
 function calcola() {
 try {
@@ -49,9 +57,20 @@ espressione = espressione.slice(0, -1);
 espressione = '0';
 }
 break;
+case ',':
+// una sola virgola per numero
+if (ultimoNumero() === '') {
+espressione = espressione + '0,';
+} else if (!ultimoNumero().includes(',')) {
+espressione = espressione + ',';
+}
+break;
 default:
-if (espressione === '0' || espressione === 'Errore') {
-espressione = valore;
+if (CIFRE.includes(valore) && ultimoNumero() === '0') {
+// niente zeri all'inizio di un numero: 07 diventa 7
+espressione = espressione.slice(0, -1) + valore;
+} else if (valore === '(' && espressione === '0') {
+espressione = '(';
 } else {
 espressione = espressione + valore;
 }
